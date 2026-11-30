@@ -32,6 +32,7 @@
 		436CA99A309126AA00FE24B8 /* TaskListProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA973309126AA00FE24B8 /* TaskListProtocols.swift */; };
 		436CA99B309126AA00FE24B8 /* Priority.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA960309126AA00FE24B8 /* Priority.swift */; };
 		436CA99C309126AA00FE24B8 /* TaskModulesBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA974309126AA00FE24B8 /* TaskModulesBuilder.swift */; };
+		436CA99D309126AA00FE24B8 /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA972309126AA00FE24B9 /* TaskDetailView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -51,6 +52,7 @@
 		436CA96E309126AA00FE24B8 /* TaskListRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListRouter.swift; sourceTree = "<group>"; };
 		436CA970309126AA00FE24B8 /* AddTaskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTaskView.swift; sourceTree = "<group>"; };
 		436CA971309126AA00FE24B8 /* TaskListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListView.swift; sourceTree = "<group>"; };
+		436CA972309126AA00FE24B9 /* TaskDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailView.swift; sourceTree = "<group>"; };
 		436CA973309126AA00FE24B8 /* TaskListProtocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListProtocols.swift; sourceTree = "<group>"; };
 		436CA974309126AA00FE24B8 /* TaskModulesBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskModulesBuilder.swift; sourceTree = "<group>"; };
 		436CA977309126AA00FE24B8 /* AIAssistantFacade.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIAssistantFacade.swift; sourceTree = "<group>"; };
@@ -133,6 +135,7 @@
 			isa = PBXGroup;
 			children = (
 				436CA970309126AA00FE24B8 /* AddTaskView.swift */,
+				436CA972309126AA00FE24B9 /* TaskDetailView.swift */,
 				436CA971309126AA00FE24B8 /* TaskListView.swift */,
 			);
 			path = View;
@@ -310,6 +313,7 @@
 				436CA99A309126AA00FE24B8 /* TaskListProtocols.swift in Sources */,
 				436CA99B309126AA00FE24B8 /* Priority.swift in Sources */,
 				436CA99C309126AA00FE24B8 /* TaskModulesBuilder.swift in Sources */,
+				436CA99D309126AA00FE24B8 /* TaskDetailView.swift in Sources */,
 			);
 		};
 /* End PBXSourcesBuildPhase section */
