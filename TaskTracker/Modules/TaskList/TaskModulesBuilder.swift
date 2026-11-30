@@ -13,12 +13,14 @@ struct TaskModuleBuilder {
 
     func makePresenter() -> TaskListPresenter {
         let interactor = TaskListInteractor(repository: repository, assistant: assistant)
-        let presenter = TaskListPresenter(interactor: interactor, router: TaskListRouter())
+        let router = TaskListRouter()
+        let presenter = TaskListPresenter(interactor: interactor, router: router)
         interactor.output = presenter
         return presenter
     }
 
     func build() -> TaskListView {
-        TaskListView(presenter: makePresenter())
+        let presenter = makePresenter()
+        return TaskListView(presenter: presenter, router: presenter.router)
     }
 }

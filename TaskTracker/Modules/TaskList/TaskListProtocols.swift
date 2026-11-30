@@ -1,12 +1,37 @@
 import SwiftUI
 
+enum TaskRoute: Hashable {
+    case detail(taskId: UUID)
+}
+
+enum TaskSheetRoute: Identifiable, Equatable {
+    case createTask
+    case editTask(taskId: UUID)
+    case aiAssistant
+
+    var id: String {
+        switch self {
+        case .createTask:
+            return "createTask"
+        case .editTask(let id):
+            return "editTask-\(id.uuidString)"
+        case .aiAssistant:
+            return "aiAssistant"
+        }
+    }
+}
+
 // MARK: Interactor
 protocol TaskListInteractorProtocol: AnyObject {
     var output: TaskListInteractorOutputProtocol? { get set }
     func loadTasks()
     func setSortStrategy(_ strategy: TaskSortStrategy)
-    func addTask(title: String, priority: Priority, dueDate: Date?)
+    func addTask(title: String, notes: String, priority: Priority, dueDate: Date?)
     func addTask(fromVoiceInput text: String)
+    func updateTask(id: UUID, title: String, notes: String, priority: Priority, status: TaskStatus, dueDate: Date?)
+    func toggleTaskStatus(id: UUID)
+    func updateTaskStatus(id: UUID, status: TaskStatus)
+    func deleteTask(id: UUID)
     func completeTask(title: String)
     func removeCompleted()
 }
@@ -21,15 +46,28 @@ protocol TaskListInteractorOutputProtocol: AnyObject {
 protocol TaskListPresenterProtocol: AnyObject {
     func viewDidAppear()
     func didSelectSort(_ option: SortOption)
+    func didSelectFilter(_ filter: TaskFilterOption)
     func didTapAdd()
-    func didSubmitNewTask(title: String, priority: Priority, dueDate: Date?)
+    func didTapAIAssistant()
+    func didTapTaskDetail(_ row: TaskRowViewModel)
+    func didTapEditTask(_ row: TaskRowViewModel)
+    func didSubmitNewTask(title: String, notes: String, priority: Priority, dueDate: Date?)
+    func didSubmitEditedTask(id: UUID, title: String, notes: String, priority: Priority, status: TaskStatus, dueDate: Date?)
     func didSubmitVoiceInput(_ text: String)
     func didTapComplete(_ row: TaskRowViewModel)
+    func didChangeTaskStatus(id: UUID, status: TaskStatus)
+    func didTapDeleteTask(id: UUID)
     func didTapRemoveCompleted()
 }
 
 // MARK: Router
-protocol TaskListRouterProtocol {
-    func makeAddTaskView(onSave: @escaping (String, Priority, Date?) -> Void,
-                         onCancel: @escaping () -> Void) -> AnyView
+protocol TaskListRouterProtocol: AnyObject {
+    var path: [TaskRoute] { get set }
+    var activeSheet: TaskSheetRoute? { get set }
+
+    func navigateToDetail(taskId: UUID)
+    func navigateBack()
+    func navigateToRoot()
+    func presentSheet(_ sheet: TaskSheetRoute)
+    func dismissSheet()
 }
