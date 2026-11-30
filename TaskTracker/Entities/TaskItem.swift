@@ -1,17 +1,24 @@
 import Foundation
 
-struct TaskItem: Describable, Identifiable {
+struct TaskItem: Describable, Identifiable, Equatable {
     let id: UUID
     var title: String
+    var notes: String
     var priority: Priority
     var status: TaskStatus
     var dueDate: Date?
 
-    init(title: String, priority: Priority = .medium, dueDate: Date? = nil) {
-        self.id = UUID()
+    init(id: UUID = UUID(),
+         title: String,
+         notes: String = "",
+         priority: Priority = .medium,
+         status: TaskStatus = .todo,
+         dueDate: Date? = nil) {
+        self.id = id
         self.title = title
+        self.notes = notes
         self.priority = priority
-        self.status = .todo
+        self.status = status
         self.dueDate = dueDate
     }
 

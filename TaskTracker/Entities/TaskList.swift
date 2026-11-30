@@ -42,4 +42,44 @@ final class TaskList: Describable {
         tasks.removeAll { $0.status == .done }
         return before - tasks.count
     }
+
+    func task(withId id: UUID) -> TaskItem? {
+        tasks.first { $0.id == id }
+    }
+
+    @discardableResult
+    func update(_ updatedTask: TaskItem) -> Bool {
+        guard let index = tasks.firstIndex(where: { $0.id == updatedTask.id }) else {
+            return false
+        }
+        tasks[index] = updatedTask
+        return true
+    }
+
+    @discardableResult
+    func toggleStatus(id: UUID) -> Bool {
+        guard let index = tasks.firstIndex(where: { $0.id == id }) else {
+            return false
+        }
+        tasks[index].status = (tasks[index].status == .done) ? .todo : .done
+        return true
+    }
+
+    @discardableResult
+    func updateStatus(id: UUID, status: TaskStatus) -> Bool {
+        guard let index = tasks.firstIndex(where: { $0.id == id }) else {
+            return false
+        }
+        tasks[index].status = status
+        return true
+    }
+
+    @discardableResult
+    func remove(id: UUID) -> Bool {
+        guard let index = tasks.firstIndex(where: { $0.id == id }) else {
+            return false
+        }
+        tasks.remove(at: index)
+        return true
+    }
 }
