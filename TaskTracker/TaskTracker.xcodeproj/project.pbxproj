@@ -33,6 +33,7 @@
 		436CA99B309126AA00FE24B8 /* Priority.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA960309126AA00FE24B8 /* Priority.swift */; };
 		436CA99C309126AA00FE24B8 /* TaskModulesBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA974309126AA00FE24B8 /* TaskModulesBuilder.swift */; };
 		436CA99D309126AA00FE24B8 /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA972309126AA00FE24B9 /* TaskDetailView.swift */; };
+		436CA99E309126AA00FE24B8 /* SpeechRecognizerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA97C309126AA00FE24B9 /* SpeechRecognizerService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -60,6 +61,7 @@
 		436CA979309126AA00FE24B8 /* DeadlineExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeadlineExtractor.swift; sourceTree = "<group>"; };
 		436CA97A309126AA00FE24B8 /* ParsedTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParsedTask.swift; sourceTree = "<group>"; };
 		436CA97B309126AA00FE24B8 /* PriorityDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriorityDetector.swift; sourceTree = "<group>"; };
+		436CA97C309126AA00FE24B9 /* SpeechRecognizerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognizerService.swift; sourceTree = "<group>"; };
 		436CA97E309126AA00FE24B8 /* TaskSortStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskSortStrategy.swift; sourceTree = "<group>"; };
 		436CA980309126AA00FE24B8 /* TaskTracker.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = TaskTracker.xcodeproj; sourceTree = "<group>"; };
 		436CA981309126AA00FE24B8 /* TaskTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskTrackerApp.swift; sourceTree = "<group>"; };
@@ -170,6 +172,7 @@
 				436CA979309126AA00FE24B8 /* DeadlineExtractor.swift */,
 				436CA97A309126AA00FE24B8 /* ParsedTask.swift */,
 				436CA97B309126AA00FE24B8 /* PriorityDetector.swift */,
+				436CA97C309126AA00FE24B9 /* SpeechRecognizerService.swift */,
 			);
 			path = AI;
 			sourceTree = "<group>";
@@ -314,6 +317,7 @@
 				436CA99B309126AA00FE24B8 /* Priority.swift in Sources */,
 				436CA99C309126AA00FE24B8 /* TaskModulesBuilder.swift in Sources */,
 				436CA99D309126AA00FE24B8 /* TaskDetailView.swift in Sources */,
+				436CA99E309126AA00FE24B8 /* SpeechRecognizerService.swift in Sources */,
 			);
 		};
 /* End PBXSourcesBuildPhase section */
@@ -447,6 +451,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Доступ до мікрофона потрібен для голосового введення завдань.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Розпізнавання мовлення потрібне для перетворення голосу на текст завдання.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -478,6 +484,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Доступ до мікрофона потрібен для голосового введення завдань.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Розпізнавання мовлення потрібне для перетворення голосу на текст завдання.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
