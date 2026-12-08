@@ -16,11 +16,17 @@ struct DeadlineExtractor: DeadlineExtracting {
     func extract(from text: String) -> (date: Date, range: Range<String.Index>)? {
         // "післязавтра" першим, бо містить слово "завтра"
         let words: [(String, Int)] = [("післязавтра", 2), ("завтра", 1), ("сьогодні", 0)]
+        let current = now()
         for (word, offset) in words {
             if let range = text.range(of: word, options: .caseInsensitive) {
                 let day = calendar.date(byAdding: .day, value: offset,
-                                        to: calendar.startOfDay(for: now()))!
-                let date = calendar.date(bySettingHour: 18, minute: 0, second: 0, of: day) ?? day
+                                        to: calendar.startOfDay(for: current))!
+                var date = calendar.date(bySettingHour: 18, minute: 0, second: 0, of: day) ?? day
+                // «Сьогодні» після 18:00 дало б дедлайн у минулому, який
+                // Interactor відхилить. Тому ставимо кінець дня.
+                if offset == 0, date <= current {
+                    date = calendar.date(bySettingHour: 23, minute: 59, second: 0, of: day) ?? date
+                }
                 return (date, range)
             }
         }
