@@ -142,10 +142,12 @@ struct TaskListView: View {
                 router.sheetView(for: sheet, presenter: presenter)
             }
             .alert("Повідомлення", isPresented: Binding<Bool>(
-                get: { presenter.infoMessage != nil || presenter.errorMessage != nil },
-                set: { _ in
-                    presenter.infoMessage = nil
-                    presenter.errorMessage = nil
+                get: { router.activeSheet == nil && (presenter.infoMessage != nil || presenter.errorMessage != nil) },
+                set: { isPresented in
+                    if !isPresented {
+                        presenter.infoMessage = nil
+                        presenter.errorMessage = nil
+                    }
                 }
             )) {
                 Button("Зрозуміло", role: .cancel) { }

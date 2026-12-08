@@ -36,50 +36,82 @@ final class TaskListRouter: ObservableObject, TaskListRouterProtocol {
 
     @ViewBuilder
     func sheetView(for sheet: TaskSheetRoute, presenter: TaskListPresenter) -> some View {
-        switch sheet {
-        case .createTask:
-            AddTaskView(
-                mode: .create,
-                onSave: { [weak presenter, weak self] title, notes, priority, status, dueDate in
-                    presenter?.didSubmitNewTask(title: title, notes: notes, priority: priority, dueDate: dueDate)
-                    self?.dismissSheet()
-                },
-                onCancel: { [weak self] in
-                    self?.dismissSheet()
-                }
-            )
-        case .editTask(let taskId):
-            if let task = presenter.task(withId: taskId) {
+        SheetAlertContainer(presenter: presenter) {
+            switch sheet {
+            case .createTask:
                 AddTaskView(
-                    mode: .edit(task),
+                    mode: .create,
                     onSave: { [weak presenter, weak self] title, notes, priority, status, dueDate in
-                        presenter?.didSubmitEditedTask(
-                            id: task.id,
-                            title: title,
-                            notes: notes,
-                            priority: priority,
-                            status: status,
-                            dueDate: dueDate
-                        )
-                        self?.dismissSheet()
+                        if presenter?.didSubmitNewTask(title: title, notes: notes, priority: priority, dueDate: dueDate) == true {
+                            self?.dismissSheet()
+                        }
                     },
                     onCancel: { [weak self] in
                         self?.dismissSheet()
                     }
                 )
-            } else {
-                Text("Завдання не знайдено")
-            }
-        case .aiAssistant:
-            AIAssistantSheetView(
-                onSubmit: { [weak presenter, weak self] voiceText in
-                    presenter?.didSubmitVoiceInput(voiceText)
-                    self?.dismissSheet()
-                },
-                onCancel: { [weak self] in
-                    self?.dismissSheet()
+            case .editTask(let taskId):
+                if let task = presenter.task(withId: taskId) {
+                    AddTaskView(
+                        mode: .edit(task),
+                        onSave: { [weak presenter, weak self] title, notes, priority, status, dueDate in
+                            let succeeded = presenter?.didSubmitEditedTask(
+                                id: task.id,
+                                title: title,
+                                notes: notes,
+                                priority: priority,
+                                status: status,
+                                dueDate: dueDate
+                            ) == true
+                            if succeeded {
+                                self?.dismissSheet()
+                            }
+                        },
+                        onCancel: { [weak self] in
+                            self?.dismissSheet()
+                        }
+                    )
+                } else {
+                    Text("Завдання не знайдено")
                 }
-            )
+            case .aiAssistant:
+                AIAssistantSheetView(
+                    onSubmit: { [weak presenter, weak self] voiceText in
+                        if presenter?.didSubmitVoiceInput(voiceText) == true {
+                            self?.dismissSheet()
+                        }
+                    },
+                    onCancel: { [weak self] in
+                        self?.dismissSheet()
+                    }
+                )
+            }
         }
+    }
+}
+
+private struct SheetAlertContainer<Content: View>: View {
+    @ObservedObject var presenter: TaskListPresenter
+    let content: Content
+
+    init(presenter: TaskListPresenter, @ViewBuilder content: () -> Content) {
+        self.presenter = presenter
+        self.content = content()
+    }
+
+    var body: some View {
+        content
+            .alert("Помилка", isPresented: Binding<Bool>(
+                get: { presenter.errorMessage != nil },
+                set: { isPresented in
+                    if !isPresented {
+                        presenter.errorMessage = nil
+                    }
+                }
+            )) {
+                Button("Зрозуміло", role: .cancel) { }
+            } message: {
+                Text(presenter.errorMessage ?? "")
+            }
     }
 }

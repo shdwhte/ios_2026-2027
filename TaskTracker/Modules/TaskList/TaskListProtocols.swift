@@ -51,9 +51,12 @@ protocol TaskListPresenterProtocol: AnyObject {
     func didTapAIAssistant()
     func didTapTaskDetail(_ row: TaskRowViewModel)
     func didTapEditTask(_ row: TaskRowViewModel)
-    func didSubmitNewTask(title: String, notes: String, priority: Priority, dueDate: Date?)
-    func didSubmitEditedTask(id: UUID, title: String, notes: String, priority: Priority, status: TaskStatus, dueDate: Date?)
-    func didSubmitVoiceInput(_ text: String)
+    @discardableResult
+    func didSubmitNewTask(title: String, notes: String, priority: Priority, dueDate: Date?) -> Bool
+    @discardableResult
+    func didSubmitEditedTask(id: UUID, title: String, notes: String, priority: Priority, status: TaskStatus, dueDate: Date?) -> Bool
+    @discardableResult
+    func didSubmitVoiceInput(_ text: String) -> Bool
     func didTapComplete(_ row: TaskRowViewModel)
     func didChangeTaskStatus(id: UUID, status: TaskStatus)
     func didTapDeleteTask(id: UUID)

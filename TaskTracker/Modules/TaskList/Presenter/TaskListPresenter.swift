@@ -83,16 +83,25 @@ final class TaskListPresenter: ObservableObject,
         router.presentSheet(.editTask(taskId: row.id))
     }
 
-    func didSubmitNewTask(title: String, notes: String, priority: Priority, dueDate: Date?) {
+    @discardableResult
+    func didSubmitNewTask(title: String, notes: String, priority: Priority, dueDate: Date?) -> Bool {
+        errorMessage = nil
         interactor.addTask(title: title, notes: notes, priority: priority, dueDate: dueDate)
+        return errorMessage == nil
     }
 
-    func didSubmitEditedTask(id: UUID, title: String, notes: String, priority: Priority, status: TaskStatus, dueDate: Date?) {
+    @discardableResult
+    func didSubmitEditedTask(id: UUID, title: String, notes: String, priority: Priority, status: TaskStatus, dueDate: Date?) -> Bool {
+        errorMessage = nil
         interactor.updateTask(id: id, title: title, notes: notes, priority: priority, status: status, dueDate: dueDate)
+        return errorMessage == nil
     }
 
-    func didSubmitVoiceInput(_ text: String) {
+    @discardableResult
+    func didSubmitVoiceInput(_ text: String) -> Bool {
+        errorMessage = nil
         interactor.addTask(fromVoiceInput: text)
+        return errorMessage == nil
     }
 
     func didTapComplete(_ row: TaskRowViewModel) {
