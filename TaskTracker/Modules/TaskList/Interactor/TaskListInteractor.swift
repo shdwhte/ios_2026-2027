@@ -3,16 +3,28 @@ import Foundation
 final class TaskListInteractor: TaskListInteractorProtocol {
     weak var output: TaskListInteractorOutputProtocol?   // weak, щоб не було циклу з Presenter
 
+    /// Мінімальна довжина назви після обрізання пробілів.
+    static let minTitleLength = 3
+    /// Допуск для дедлайну в секундах: DatePicker за замовчуванням показує «зараз»,
+    /// і поки користувач вводить назву, ця дата вже встигає стати «минулою».
+    static let pastTolerance: TimeInterval = 5 * 60
+
     private let repository: TaskRepositoryProtocol
     private let assistant: AIAssistantProtocol
     private var sortStrategy: TaskSortStrategy
+    private let calendar: Calendar
+    private let now: () -> Date
 
     init(repository: TaskRepositoryProtocol,
          assistant: AIAssistantProtocol,
-         sortStrategy: TaskSortStrategy = SortByDateStrategy()) {
+         sortStrategy: TaskSortStrategy = SortByDateStrategy(),
+         calendar: Calendar = .current,
+         now: @escaping () -> Date = Date.init) {
         self.repository = repository
         self.assistant = assistant
         self.sortStrategy = sortStrategy
+        self.calendar = calendar
+        self.now = now
     }
 
     func loadTasks() {
@@ -24,10 +36,16 @@ final class TaskListInteractor: TaskListInteractorProtocol {
         loadTasks()
     }
 
+    // MARK: - Створення
+
     func addTask(title: String, notes: String = "", priority: Priority, dueDate: Date?) {
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else {
-            output?.didFail(message: "Назва завдання не може бути порожньою")
+        if let message = titleError(for: trimmed) {
+            output?.didFail(message: message)
+            return
+        }
+        if let dueDate, isInPast(dueDate) {
+            output?.didFail(message: "Дедлайн не може бути в минулому")
             return
         }
         let cleanedNotes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -48,10 +66,18 @@ final class TaskListInteractor: TaskListInteractorProtocol {
         )
     }
 
+    // MARK: - Редаг
+
     func updateTask(id: UUID, title: String, notes: String, priority: Priority, status: TaskStatus, dueDate: Date?) {
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else {
-            output?.didFail(message: "Назва завдання не може бути порожньою")
+        if let message = titleError(for: trimmed) {
+            output?.didFail(message: message)
+            return
+        }
+
+        let existingDate = repository.task(withId: id)?.dueDate
+        if let dueDate, !isSameMinute(dueDate, existingDate), isInPast(dueDate) {
+            output?.didFail(message: "Дедлайн не може бути в минулому")
             return
         }
         let updated = TaskItem(
@@ -100,5 +126,26 @@ final class TaskListInteractor: TaskListInteractorProtocol {
         let count = repository.removeCompleted()
         output?.didRemoveCompleted(count: count)
         loadTasks()
+    }
+
+    // MARK: - Валідація
+
+    private func titleError(for trimmedTitle: String) -> String? {
+        if trimmedTitle.isEmpty {
+            return "Назва завдання не може бути порожньою"
+        }
+        if trimmedTitle.count < Self.minTitleLength {
+            return "Назва має містити щонайменше \(Self.minTitleLength) символи"
+        }
+        return nil
+    }
+
+    private func isInPast(_ date: Date) -> Bool {
+        date < now().addingTimeInterval(-Self.pastTolerance)
+    }
+
+    private func isSameMinute(_ lhs: Date, _ rhs: Date?) -> Bool {
+        guard let rhs else { return false }
+        return calendar.isDate(lhs, equalTo: rhs, toGranularity: .minute)
     }
 }
