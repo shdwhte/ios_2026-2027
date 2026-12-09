@@ -75,6 +75,10 @@ final class TaskListPresenter: ObservableObject,
         router.presentSheet(.aiAssistant)
     }
 
+    func didTapImport() {
+        router.presentSheet(.importTasks)
+    }
+
     func didTapTaskDetail(_ row: TaskRowViewModel) {
         router.navigateToDetail(taskId: row.id)
     }
