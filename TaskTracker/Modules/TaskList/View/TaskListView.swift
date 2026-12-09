@@ -134,6 +134,15 @@ struct TaskListView: View {
                         .clipShape(Capsule())
                     }
                 }
+
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        presenter.didTapImport()
+                    } label: {
+                        Image(systemName: "icloud.and.arrow.down")
+                    }
+                    .accessibilityLabel("Імпорт із сервера")
+                }
             }
             .navigationDestination(for: TaskRoute.self) { route in
                 router.destinationView(for: route, presenter: presenter)

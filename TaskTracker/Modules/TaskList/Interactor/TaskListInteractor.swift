@@ -128,6 +128,22 @@ final class TaskListInteractor: TaskListInteractorProtocol {
         loadTasks()
     }
 
+    // MARK: - Імпорт із сервера
+
+    /// Додає завдання, яких ще немає в списку (порівняння назв без урахування регістру).
+    @discardableResult
+    func importTasks(_ tasks: [TaskItem]) -> Int {
+        var knownTitles = Set(repository.allTasks().map { $0.title.lowercased() })
+        var added = 0
+        for task in tasks where !knownTitles.contains(task.title.lowercased()) {
+            repository.add(task)
+            knownTitles.insert(task.title.lowercased())
+            added += 1
+        }
+        if added > 0 { loadTasks() }
+        return added
+    }
+
     // MARK: - Валідація
 
     private func titleError(for trimmedTitle: String) -> String? {

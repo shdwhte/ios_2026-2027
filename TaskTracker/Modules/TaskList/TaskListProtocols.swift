@@ -8,6 +8,7 @@ enum TaskSheetRoute: Identifiable, Equatable {
     case createTask
     case editTask(taskId: UUID)
     case aiAssistant
+    case importTasks
 
     var id: String {
         switch self {
@@ -17,6 +18,8 @@ enum TaskSheetRoute: Identifiable, Equatable {
             return "editTask-\(id.uuidString)"
         case .aiAssistant:
             return "aiAssistant"
+        case .importTasks:
+            return "importTasks"
         }
     }
 }
@@ -34,6 +37,7 @@ protocol TaskListInteractorProtocol: AnyObject {
     func deleteTask(id: UUID)
     func completeTask(title: String)
     func removeCompleted()
+    @discardableResult func importTasks(_ tasks: [TaskItem]) -> Int
 }
 
 protocol TaskListInteractorOutputProtocol: AnyObject {

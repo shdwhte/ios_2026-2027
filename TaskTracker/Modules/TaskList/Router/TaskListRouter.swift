@@ -3,7 +3,8 @@ import Combine
 
 final class TaskListRouter: ObservableObject, TaskListRouterProtocol {
     @Published var path: [TaskRoute] = []
-    @Published var activeSheet: TaskSheetRoute?
+    @Published var activeSheet: TaskSheetRoute?    
+    var importPresenterFactory: (() -> ImportTasksPresenter)?
 
     func navigateToDetail(taskId: UUID) {
         path.append(.detail(taskId: taskId))
@@ -80,6 +81,15 @@ final class TaskListRouter: ObservableObject, TaskListRouterProtocol {
                     self?.dismissSheet()
                 }
             )
+        case .importTasks:
+            if let makePresenter = importPresenterFactory {
+                ImportTasksView(
+                    makePresenter: makePresenter,
+                    onClose: { [weak self] in self?.dismissSheet() }
+                )
+            } else {
+                Text("Імпорт недоступний")
+            }
         }
     }
 }
