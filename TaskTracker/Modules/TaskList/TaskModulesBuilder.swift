@@ -4,14 +4,14 @@ import SwiftUI
 struct TaskModuleBuilder {
     private let repository: TaskRepositoryProtocol
     private let assistant: AIAssistantProtocol
-        private let apiClient: TaskAPIClientProtocol
-    // у init додай параметр: apiClient: TaskAPIClientProtocol = TaskAPIClient()
-    // і всередині init: self.apiClient = apiClient
+    private let apiClient: TaskAPIClientProtocol
 
     init(repository: TaskRepositoryProtocol = InMemoryTaskRepository.demo(),
-         assistant: AIAssistantProtocol = AIAssistantFacade()) {
+         assistant: AIAssistantProtocol = AIAssistantFacade(),
+         apiClient: TaskAPIClientProtocol = TaskAPIClient()) {
         self.repository = repository
         self.assistant = assistant
+        self.apiClient = apiClient
     }
 
     func makePresenter() -> TaskListPresenter {

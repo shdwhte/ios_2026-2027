@@ -34,6 +34,11 @@
 		436CA99C309126AA00FE24B8 /* TaskModulesBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA974309126AA00FE24B8 /* TaskModulesBuilder.swift */; };
 		436CA99D309126AA00FE24B8 /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA972309126AA00FE24B9 /* TaskDetailView.swift */; };
 		436CA99E309126AA00FE24B8 /* SpeechRecognizerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA97C309126AA00FE24B9 /* SpeechRecognizerService.swift */; };
+		436CA9A1309126AA00FE24B8 /* NetworkError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA9B1309126AA00FE24B8 /* NetworkError.swift */; };
+		436CA9A2309126AA00FE24B8 /* RemoteTodo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA9B2309126AA00FE24B8 /* RemoteTodo.swift */; };
+		436CA9A3309126AA00FE24B8 /* TaskAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA9B3309126AA00FE24B8 /* TaskAPIClient.swift */; };
+		436CA9A4309126AA00FE24B8 /* ImportTasksPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA9B4309126AA00FE24B8 /* ImportTasksPresenter.swift */; };
+		436CA9A5309126AA00FE24B8 /* ImportTasksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436CA9B5309126AA00FE24B8 /* ImportTasksView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -65,6 +70,11 @@
 		436CA97E309126AA00FE24B8 /* TaskSortStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskSortStrategy.swift; sourceTree = "<group>"; };
 		436CA980309126AA00FE24B8 /* TaskTracker.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = TaskTracker.xcodeproj; sourceTree = "<group>"; };
 		436CA981309126AA00FE24B8 /* TaskTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskTrackerApp.swift; sourceTree = "<group>"; };
+		436CA9B1309126AA00FE24B8 /* NetworkError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkError.swift; sourceTree = "<group>"; };
+		436CA9B2309126AA00FE24B8 /* RemoteTodo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteTodo.swift; sourceTree = "<group>"; };
+		436CA9B3309126AA00FE24B8 /* TaskAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskAPIClient.swift; sourceTree = "<group>"; };
+		436CA9B4309126AA00FE24B8 /* ImportTasksPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportTasksPresenter.swift; sourceTree = "<group>"; };
+		436CA9B5309126AA00FE24B8 /* ImportTasksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportTasksView.swift; sourceTree = "<group>"; };
 		437215E9307EBC940080445A /* TaskTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TaskTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -81,9 +91,20 @@
 			isa = PBXGroup;
 			children = (
 				436CA95C309126AA00FE24B8 /* InMemoryTaskRepository.swift */,
+				436CA9C1309126AA00FE24B8 /* Network */,
 				436CA95D309126AA00FE24B8 /* TaskRepositoryProtocol.swift */,
 			);
 			path = Data;
+			sourceTree = "<group>";
+		};
+		436CA9C1309126AA00FE24B8 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				436CA9B1309126AA00FE24B8 /* NetworkError.swift */,
+				436CA9B2309126AA00FE24B8 /* RemoteTodo.swift */,
+				436CA9B3309126AA00FE24B8 /* TaskAPIClient.swift */,
+			);
+			path = Network;
 			sourceTree = "<group>";
 		};
 		436CA964309126AA00FE24B8 /* Entities */ = {
@@ -159,9 +180,19 @@
 		436CA976309126AA00FE24B8 /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				436CA9C2309126AA00FE24B8 /* ImportTasks */,
 				436CA975309126AA00FE24B8 /* TaskList */,
 			);
 			path = Modules;
+			sourceTree = "<group>";
+		};
+		436CA9C2309126AA00FE24B8 /* ImportTasks */ = {
+			isa = PBXGroup;
+			children = (
+				436CA9B4309126AA00FE24B8 /* ImportTasksPresenter.swift */,
+				436CA9B5309126AA00FE24B8 /* ImportTasksView.swift */,
+			);
+			path = ImportTasks;
 			sourceTree = "<group>";
 		};
 		436CA97C309126AA00FE24B8 /* AI */ = {
@@ -318,6 +349,11 @@
 				436CA99C309126AA00FE24B8 /* TaskModulesBuilder.swift in Sources */,
 				436CA99D309126AA00FE24B8 /* TaskDetailView.swift in Sources */,
 				436CA99E309126AA00FE24B8 /* SpeechRecognizerService.swift in Sources */,
+				436CA9A1309126AA00FE24B8 /* NetworkError.swift in Sources */,
+				436CA9A2309126AA00FE24B8 /* RemoteTodo.swift in Sources */,
+				436CA9A3309126AA00FE24B8 /* TaskAPIClient.swift in Sources */,
+				436CA9A4309126AA00FE24B8 /* ImportTasksPresenter.swift in Sources */,
+				436CA9A5309126AA00FE24B8 /* ImportTasksView.swift in Sources */,
 			);
 		};
 /* End PBXSourcesBuildPhase section */
